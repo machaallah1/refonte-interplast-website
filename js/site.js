@@ -1,5 +1,67 @@
-/* Interplast — interactions: brands dropdown, home carousel, product filter, FAQ accordion, quote form type. Vanilla JS, no dependencies. */
+/* Interplast — interactions: mobile menu, brands dropdown, home carousel, product filter, FAQ accordion, quote form type. Vanilla JS, no dependencies. */
 (function () {
+  // Responsive mobile navigation (burger menu)
+  (function initMobileNav() {
+    var nav = document.querySelector('nav[aria-label="Main"]');
+    if (!nav) return;
+    var navRow = nav.parentElement;
+    var header = navRow && navRow.parentElement;
+    if (!navRow || !header) return;
+
+    header.classList.add('site-header');
+    navRow.classList.add('site-nav-row');
+    nav.classList.add('site-nav');
+
+    var topbar = navRow.previousElementSibling;
+    if (topbar) topbar.classList.add('site-topbar');
+
+    var cta = navRow.querySelector(':scope > a:last-of-type');
+    if (cta && cta !== navRow.firstElementChild) cta.classList.add('site-nav-cta');
+
+    if (!nav.id) nav.id = 'site-main-nav';
+
+    var burger = document.createElement('button');
+    burger.type = 'button';
+    burger.className = 'site-burger';
+    burger.setAttribute('aria-label', 'Open navigation menu');
+    burger.setAttribute('aria-expanded', 'false');
+    burger.setAttribute('aria-controls', nav.id);
+
+    var menuSvg = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+    var closeSvg = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    burger.innerHTML = menuSvg;
+
+    function setMenuOpen(open) {
+      header.classList.toggle('is-menu-open', open);
+      burger.setAttribute('aria-expanded', String(open));
+      burger.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+      burger.innerHTML = open ? closeSvg : menuSvg;
+    }
+
+    burger.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setMenuOpen(!header.classList.contains('is-menu-open'));
+    });
+
+    nav.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () { setMenuOpen(false); });
+    });
+
+    document.addEventListener('click', function (e) {
+      if (header.classList.contains('is-menu-open') && !header.contains(e.target)) setMenuOpen(false);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') setMenuOpen(false);
+    });
+
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 960 && header.classList.contains('is-menu-open')) setMenuOpen(false);
+    });
+
+    navRow.insertBefore(burger, nav);
+  })();
+
   // Header "Our brands" dropdown
   document.querySelectorAll('[data-dd-toggle]').forEach(function (btn) {
     var menu = btn.parentElement.querySelector('[data-dd-menu]');
