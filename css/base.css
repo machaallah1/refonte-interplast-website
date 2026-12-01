@@ -1,0 +1,29 @@
+/* Interplast — shared base styles. Page-specific styles stay inline (as designed). */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0}
+img{max-width:100%;height:auto}
+[hidden]{display:none!important}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #FC5024;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* Small screens: scale down the large inline headings and side padding */
+@media (max-width:760px){
+  [style*="font-size: 64px"],[style*="font-size: 62px"],[style*="font-size: 60px"],[style*="font-size: 56px"],[style*="font-size: 54px"]{font-size:38px!important}
+  [style*="font-size: 46px"],[style*="font-size: 44px"],[style*="font-size: 42px"],[style*="font-size: 40px"],[style*="font-size: 38px"]{font-size:30px!important}
+  .w{padding-left:20px!important;padding-right:20px!important}
+  [data-carousel]{height:640px!important}
+  [data-carousel] [role="tablist"]{display:none!important}
+  [data-carousel] [data-slide] .w{padding-top:48px!important}
+}
+
+/* Google Translate: keep custom EN/FR toggle, hide default banner & tooltips */
+#google_translate_element,
+body > .skiptranslate,
+.goog-te-banner-frame,
+iframe.goog-te-banner-frame,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+#goog-gt-tt,
+.goog-te-balloon-frame{display:none!important;visibility:hidden!important}
+body{top:0!important;position:static!important}
+.goog-text-highlight{background:transparent!important;box-shadow:none!important}
